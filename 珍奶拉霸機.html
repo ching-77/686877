@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>珍奶拉霸機</title>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6e9ff; --body:#ffb3c7; --body-dk:#f48aa8; --panel:#fff7fb; --ink:#5b3a4a;
+  --mint:#b9ecd5; --butter:#ffe69a; --reel:#ffffff; --shadow:#d98bab; --lever:#9ad8ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#2c2038;--panel:#3b2c4a;--ink:#ffe9f1;--reel:#fff7fb;--shadow:#1d1428}
+}
+:root[data-theme="dark"]{--bg:#2c2038;--panel:#3b2c4a;--ink:#ffe9f1;--reel:#fff7fb;--shadow:#1d1428}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  display:flex;flex-direction:column;align-items:center;padding:20px 14px 32px;
+  background-image:radial-gradient(circle at 20% 10%,#ffffff55 0 40px,transparent 41px),radial-gradient(circle at 85% 30%,#ffffff44 0 28px,transparent 29px),radial-gradient(circle at 10% 80%,#ffffff44 0 34px,transparent 35px)}
+h1{font-size:clamp(26px,7vw,36px);margin:4px 0 2px;letter-spacing:2px}
+.sub{margin:0 0 16px;font-size:15px;opacity:.8}
+.wrap{display:flex;align-items:center;gap:0;max-width:100%}
+.machine{background:var(--body);border-radius:40px 40px 28px 28px;padding:22px 20px 20px;width:min(360px,calc(100vw - 80px));
+  box-shadow:0 10px 0 var(--body-dk),0 18px 0 var(--shadow);position:relative;border:4px solid #fff8}
+.machine::before{content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:90px;height:26px;background:var(--butter);border-radius:20px 20px 0 0;border:4px solid #fff8;border-bottom:0}
+.marquee{display:flex;justify-content:center;gap:10px;margin-bottom:12px;font-size:20px}
+.marquee span{animation:blink 1.4s steps(1) infinite}
+.marquee span:nth-child(even){animation-delay:.7s}
+@keyframes blink{50%{opacity:.35}}
+.reels{display:flex;gap:10px;background:var(--panel);padding:12px;border-radius:24px;box-shadow:inset 0 4px 0 #0000000d}
+.reel{flex:1;aspect-ratio:3/4;background:var(--reel);border-radius:18px;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(44px,13vw,64px);border:3px solid var(--mint);overflow:hidden;position:relative;color:#000}
+.reel.spin .sym{animation:roll .12s linear infinite;filter:blur(1.5px)}
+.reel.stop .sym{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes roll{0%{transform:translateY(-45%)}100%{transform:translateY(45%)}}
+@keyframes pop{0%{transform:translateY(-60%) scale(.8)}100%{transform:none}}
+.reels.win{animation:wiggle .5s 3}
+@keyframes wiggle{25%{transform:rotate(-2deg) scale(1.03)}75%{transform:rotate(2deg) scale(1.03)}}
+.msg{min-height:54px;margin:14px 0 6px;text-align:center;font-size:18px;line-height:1.4;background:var(--butter);color:#5b3a4a;border-radius:16px;padding:8px 10px;display:flex;align-items:center;justify-content:center}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.coins{background:var(--panel);border-radius:999px;padding:6px 16px;font-size:18px;border:3px solid var(--mint)}
+.btn{font:inherit;font-size:20px;color:#fff;background:#ff6f9c;border:0;border-radius:999px;padding:12px 28px;cursor:pointer;box-shadow:0 6px 0 #d94f7c;transition:transform .08s,box-shadow .08s}
+.btn:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 #d94f7c}
+.btn:disabled{opacity:.6;cursor:default}
+.btn:focus-visible,.lever:focus-visible,.mini:focus-visible{outline:4px solid #4a90e2;outline-offset:3px}
+.lever{background:none;border:0;padding:0;cursor:pointer;width:56px;height:150px;position:relative;margin-left:-6px;flex:none}
+.lever .stick{position:absolute;left:24px;bottom:30px;width:10px;height:90px;background:#c9c9d9;border-radius:6px;transform-origin:bottom center;transition:transform .25s}
+.lever .knob{position:absolute;left:-9px;top:-28px;width:36px;height:36px;border-radius:50%;background:#ff5c8a;box-shadow:inset -4px -4px 0 #d94f7c}
+.lever .base{position:absolute;left:8px;bottom:20px;width:42px;height:22px;background:var(--lever);border-radius:12px;box-shadow:0 4px 0 #6bb7e6}
+.lever.pulled .stick{transform:scaleY(.35)}
+.pay{margin-top:18px;width:min(420px,100%);background:var(--panel);border-radius:20px;padding:12px 16px;font-size:15px;line-height:1.7}
+.pay b{font-weight:normal;background:var(--mint);color:#3b4a44;border-radius:8px;padding:0 6px}
+.mini{font:inherit;font-size:14px;color:var(--ink);background:none;border:2px dashed var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;margin-top:12px;opacity:.8}
+.conf{position:fixed;pointer-events:none;font-size:26px;z-index:9;animation:fall 1.4s ease-in forwards}
+@keyframes fall{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(105vh) rotate(360deg);opacity:.8}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1>🧋 珍奶拉霸機</h1>
+<p class="sub">每轉一次花 1 枚硬幣，湊齊三個一樣就中獎！</p>
+
+<div class="wrap">
+  <div class="machine">
+    <div class="marquee" aria-hidden="true"><span>⭐</span><span>🍡</span><span>⭐</span><span>🍡</span><span>⭐</span></div>
+    <div class="reels" id="reels" aria-live="polite">
+      <div class="reel stop" id="r0"><span class="sym">🧋</span></div>
+      <div class="reel stop" id="r1"><span class="sym">🧋</span></div>
+      <div class="reel stop" id="r2"><span class="sym">🧋</span></div>
+    </div>
+    <div class="msg" id="msg" role="status">按下按鈕，開始轉轉樂！</div>
+    <div class="row">
+      <div class="coins">🪙 <span id="coins">20</span></div>
+      <button class="btn" id="go">轉！</button>
+    </div>
+  </div>
+  <button class="lever" id="lever" aria-label="拉下拉桿"><span class="stick"><span class="knob"></span></span><span class="base"></span></button>
+</div>
+
+<div class="pay">
+  <div>🧋🧋🧋 <b>×30</b>　🐱🐱🐱 <b>×20</b>　🍓🍓🍓 <b>×12</b></div>
+  <div>🍑🍑🍑 <b>×8</b>　🍡🍡🍡 <b>×5</b>　⭐⭐⭐ <b>×15</b></div>
+  <div>任兩個一樣：退回 2 枚硬幣</div>
+</div>
+<button class="mini" id="reset">重新開始</button>
+
+<script>
+(function(){
+  var SYMS=["🧋","🐱","🍓","🍑","🍡","⭐"];
+  var PAY={"🧋":30,"🐱":20,"⭐":15,"🍓":12,"🍑":8,"🍡":5};
+  var START=20, coins=START, busy=false;
+  var $=function(id){return document.getElementById(id)};
+  var reels=[$("r0"),$("r1"),$("r2")], coinEl=$("coins"), msg=$("msg");
+
+  try{var s=localStorage.getItem("slot-coins"); if(s!==null&&!isNaN(+s)&&+s>0) coins=+s;}catch(e){}
+  show();
+
+  var ac=null;
+  function beep(f,d,t){
+    try{
+      ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+      var o=ac.createOscillator(),g=ac.createGain();
+      o.type=t||"sine";o.frequency.value=f;g.gain.value=.06;
+      o.connect(g);g.connect(ac.destination);o.start();
+      g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.stop(ac.currentTime+d);
+    }catch(e){}
+  }
+  function show(){
+    coinEl.textContent=coins;
+    try{localStorage.setItem("slot-coins",coins)}catch(e){}
+  }
+  function pick(){
+    // slightly weighted: cheaper symbols appear more often
+    var w=[1,2,2,3,4,2],sum=15,r=Math.random()*sum;
+    for(var i=0;i<6;i++){r-=w[i];if(r<0)return SYMS[i];}
+    return SYMS[5];
+  }
+  function confetti(){
+    var set=["🧋","⭐","🍓","🍡","💖"];
+    for(var i=0;i<22;i++){
+      var c=document.createElement("div");c.className="conf";
+      c.textContent=set[i%set.length];
+      c.style.left=Math.random()*100+"vw";
+      c.style.animationDelay=Math.random()*.6+"s";
+      document.body.appendChild(c);
+      setTimeout(function(n){return function(){n.remove()}}(c),2200);
+    }
+  }
+  function spin(){
+    if(busy) return;
+    if(coins<1){msg.textContent="硬幣用完了，按「重新開始」再玩一次吧！";return;}
+    busy=true;coins--;show();
+    $("go").disabled=true;
+    $("lever").classList.add("pulled");
+    setTimeout(function(){$("lever").classList.remove("pulled")},350);
+    $("reels").classList.remove("win");
+    msg.textContent="轉轉轉⋯⋯";
+    var result=[pick(),pick(),pick()];
+    var timers=[];
+    reels.forEach(function(r,i){
+      r.classList.remove("stop");r.classList.add("spin");
+      timers[i]=setInterval(function(){r.firstChild.textContent=SYMS[Math.floor(Math.random()*6)];beep(300+i*80,.04,"square")},90);
+      setTimeout(function(){
+        clearInterval(timers[i]);
+        r.classList.remove("spin");void r.offsetWidth;r.classList.add("stop");
+        r.firstChild.textContent=result[i];
+        beep(520+i*140,.15,"triangle");
+        if(i===2) finish(result);
+      },900+i*550);
+    });
+  }
+  function finish(r){
+    var a=r[0],b=r[1],c=r[2],gain=0,text;
+    if(a===b&&b===c){
+      gain=PAY[a];
+      text="🎉 大獎！三個"+a+"，獲得 "+gain+" 枚硬幣！";
+      $("reels").classList.add("win");confetti();
+      [660,784,988,1318].forEach(function(f,i){setTimeout(function(){beep(f,.2,"triangle")},i*110)});
+    }else if(a===b||b===c||a===c){
+      gain=2;text="✨ 兩個一樣，退回 2 枚硬幣！";beep(700,.2,"sine");
+    }else{
+      text="這次沒中，再來一次吧！";beep(200,.25,"sawtooth");
+    }
+    coins+=gain;show();
+    if(coins<1) text+" 硬幣用完了，按「重新開始」再玩一次。";
+    msg.textContent=coins<1?text+" 硬幣用完了，按「重新開始」。":text;
+    busy=false;$("go").disabled=false;
+  }
+  $("go").addEventListener("click",spin);
+  $("lever").addEventListener("click",spin);
+  $("reset").addEventListener("click",function(){
+    if(busy) return;
+    coins=START;show();msg.textContent="重新開始！你有 "+START+" 枚硬幣。";
+  });
+})();
+</script>
+</body>
+</html>
